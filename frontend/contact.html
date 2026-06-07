@@ -188,6 +188,21 @@
     @media (max-width: 480px) {
       .footer-grid { grid-template-columns: 1fr; }
     }
+
+    /* CONTACT PAGE - layout & spacing fixes */
+    .max-w-7xl { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+    .max-w-7xl > section { padding: 48px 0; }
+
+    /* Footer improvements */
+    .footer-grid { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 28px; align-items: start; }
+    .footer-grid h3, .footer-grid h4 { margin-bottom: 12px; }
+    .footer-bottom { align-items: center; display: flex; justify-content: space-between; gap: 12px; }
+
+    @media (max-width: 768px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .max-w-7xl > section { padding: 32px 0; }
+    }
   </style>
 </head>
 
