@@ -1,5 +1,5 @@
 import express from "express";
-import { protect } from "../middlewares/authMiddleware.js";
+import { verifyToken } from "../middlewares/verifyToken.js";
 import { adminOnly } from "../middlewares/roleMiddleware.js";
 import {
   getDashboardStats,
@@ -14,16 +14,16 @@ import {
 const router = express.Router();
 
 /* DASHBOARD */
-router.get("/dashboard", protect, adminOnly, getDashboardStats);
+router.get("/dashboard", verifyToken, adminOnly, getDashboardStats);
 
 /* STUDENTS */
-router.get("/students", protect, adminOnly, getAllStudents);
-router.patch("/students/:id/verify", protect, adminOnly, verifyStudent);
-router.patch("/students/:id/reject", protect, adminOnly, rejectStudent);
+router.get("/students", verifyToken, adminOnly, getAllStudents);
+router.patch("/students/:id/verify", verifyToken, adminOnly, verifyStudent);
+router.patch("/students/:id/reject", verifyToken, adminOnly, rejectStudent);
 
 /* JOBS */
-router.get("/jobs", protect, adminOnly, getAllJobs);
-router.patch("/jobs/:id/approve", protect, adminOnly, approveJob);
-router.delete("/jobs/:id", protect, adminOnly, deleteJob);
+router.get("/jobs", verifyToken, adminOnly, getAllJobs);
+router.patch("/jobs/:id/approve", verifyToken, adminOnly, approveJob);
+router.delete("/jobs/:id", verifyToken, adminOnly, deleteJob);
 
 export default router;

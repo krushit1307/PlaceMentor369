@@ -1,13 +1,14 @@
 import express from "express";
 import { createJob, getJobs } from "../controllers/jobController.js";
-import { protect } from "../middlewares/auth.js";
+import { verifyToken } from "../middlewares/verifyToken.js";
+import { recruiterOnly } from "../middlewares/roleMiddleware.js";
 
 const router = express.Router();
 
 // Recruiter creates job
-router.post("/", protect, createJob);
+router.post("/", verifyToken, recruiterOnly, createJob);
 
-// Student sees jobs
-router.get("/", protect, getJobs);
+// Authenticated users can view jobs (students/recruiters/admin)
+router.get("/", verifyToken, getJobs);
 
 export default router; // ✅ ESM export
